@@ -135,6 +135,11 @@ describeExample('the Campus Cycle seed', () => {
       expect(workshop.image).toMatchObject({ filename: `${fact.slug}.jpg` })
       expect(typeof workshop.image === 'object' && workshop.image?.alt.length).toBeGreaterThan(20)
     }
+    const doubles = await bySlug(p, 'workshops', 'doubles-tactics')
+    const matchPlay = await bySlug(p, 'workshops', 'match-play')
+    expect(typeof doubles.image === 'object' && doubles.image?.filename).not.toBe(
+      typeof matchPlay.image === 'object' ? matchPlay.image?.filename : null,
+    )
     const withEndTime = await p.find({ collection: 'workshops', where: { endTime: { exists: true } } })
     expect(withEndTime.docs.map((workshop) => workshop.slug)).toEqual(['repair-a-puncture'])
     const withLatestEnd = await p.find({ collection: 'workshops', where: { latestEnd: { exists: true } } })
