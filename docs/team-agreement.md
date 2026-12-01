@@ -39,7 +39,10 @@ We merge our own pull request after reading the checks. Reviews are requested fo
 
 ## AI note: what I asked AI, and what I checked
 
-I asked AI to close concrete hand-in source gaps, reconcile the D0–D7 evidence, and remove lint warnings. I checked the changes with lint, typecheck, the focused court availability tests, and `git diff --check`. The preview and production deployment checks remain separate and must be recorded in the pull request and handover.
+I asked AI to close concrete hand-in source gaps, reconcile the D0–D7 evidence, remove lint
+warnings and connect the starter tooling. I checked lint, typecheck, focused court availability
+tests, browser checks, migrations and `git diff --check`. Production and preview deployment
+checks are recorded separately in D6 and D7.
 
 ## Repository setup and external access
 
