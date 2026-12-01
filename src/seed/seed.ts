@@ -65,7 +65,7 @@ const IMAGES = [
   },
   {
     filename: 'match-play.jpg',
-    alt: 'Padel player practising a volley on an indoor blue court',
+    alt: 'Padel player holding a racket during match play on a blue court',
   },
   // The home page's picture.
   {

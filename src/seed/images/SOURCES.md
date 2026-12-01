@@ -7,7 +7,7 @@ The active website images are padel-only Pexels photographs:
 | `padel-basics.jpg` | Indoor padel courts |
 | `doubles-tactics.jpg` | Padel player |
 | `advanced-volley.jpg` | Padel racket and ball |
-| `match-play.jpg` | Padel player |
+| `match-play.jpg` | Padel player preparing for match play |
 | `workshop-tools.jpg` | Indoor padel courts |
 | `clinic-tools.jpg` | Padel court |
 
@@ -19,5 +19,6 @@ The active website images are padel-only Pexels photographs:
 | `true-a-wheel.jpg` | A wheel in a truing stand in a workshop | [Bicycle wheel truing stand.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_wheel_truing_stand.jpg) | Foxtod | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `workshop-tools.jpg` | A workshop wall of bicycle tools | [Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg) | Downtowngal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `clinic-tools.jpg` | Hand tools and a patch kit laid out | [BicycleRepairTools.JPG](https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG) | Gengiskanhg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `match-play.jpg` | Padel player holding a racket on a blue court | [Padel match action in Merida, Mexico](https://www.pexels.com/photo/padel-match-action-in-merida-mexico-37978999/) | Ivan Hernandez | Pexels licence |
 
 Retrieved on 4 October 2026 through the Wikimedia Commons API, which reported the licences above.
