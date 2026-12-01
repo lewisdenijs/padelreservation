@@ -23,7 +23,7 @@
 
 - **Finding:** 1 — fixed by keeping both primary actions visible on the home page.
 - **What we changed:** larger task cards and a direct “Book a court” navigation link.
-- **Pull request:** [Rally Padel Club implementation, PR #1](https://github.com/lewisdenijs/padelreservation/pull/1), merged.
+- **Pull request:** [Rally Padel Club implementation, PR #2](https://github.com/lewisdenijs/padelreservation/pull/2), merged.
 - **Retest:** a second learner has not repeated the task. The production checks below were a separate release check.
 
 ## The release check

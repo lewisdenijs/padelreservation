@@ -25,12 +25,13 @@ type NoticeProps = {
   label?: string
   role?: 'status' | 'alert'
   className?: string
+  id?: string
   children: ReactNode
 }
 
-export function Notice({ tone = 'info', label, role, className, children }: NoticeProps) {
+export function Notice({ tone = 'info', label, role, className, id, children }: NoticeProps) {
   return (
-    <Alert tone={tone} role={role} className={className}>
+    <Alert tone={tone} role={role} className={className} id={id}>
       <AlertTitle>{label ?? LABELS[tone]}</AlertTitle>
       <AlertDescription>{children}</AlertDescription>
     </Alert>

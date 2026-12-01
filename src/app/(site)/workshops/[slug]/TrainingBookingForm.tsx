@@ -49,10 +49,10 @@ export function TrainingBookingForm({ workshopSlug, workshopTitle, day, startTim
           {result.message}
         </div>
       ) : (
-        <form action={action} className="grid gap-5">
+        <form action={action} className="grid gap-5" aria-describedby="training-made-up-details">
           <input type="hidden" name="workshop" value={workshopSlug} />
           {result && <p role="alert" className="rounded-frame bg-error-wash p-4">{result.message}</p>}
-          <Notice>
+          <Notice id="training-made-up-details">
             <p>{MADE_UP_DATA_NOTICE}</p>
           </Notice>
 
