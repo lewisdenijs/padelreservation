@@ -1,153 +1,122 @@
-For teams; a learner working alone can delete this file.
+# D3 Content and structure
 
-# Content and structure
-
-What content your site holds and how it is organised. It is read by everyone who adds a page or a
-field, so the site keeps one structure.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
-
-The collection your transactional task saves into is also named in `src/course-check.config.ts`,
-with the text field that names a record: the course's checks read them there. Fill it in when your
-own task replaces the booking example.
+**Written by:** remipop
 
 ## Content inventory
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per piece of content the site needs, and add a row for each further
-piece. Start with the content each user task needs. The columns:
-- **Content:** the piece of content, with anything you do not know about it yet.
-- **User question:** what the user needs to decide or do.
-- **Source:** the evidence you can check the content against.
-- **Kept up to date by:** the role you propose for it.
-- **Pages:** the pages that show it.
-- **Status:** to write, written or checked.
-
-**Example:** Event dates, times and seats. User question: when is it, and is there room? Source: the
-library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
-list and each event's page. Status: checked.
-
-</td></tr></table>
-
-| Content | User question | Source | Kept up to date by (a role) | Pages | Status |
+| Content | User question | Source | Kept up to date by | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Court name, environment and description | Which court should I book? | Rally Padel Club's fictional court plan | remipop, Content model and data | Court list and court page | checked |
+| Court hours and date-specific availability | Which duration and start time can I reserve? | Per-court clinic hours, generated TimeSlot and Booking records, and training schedule conflicts | thomas-aeck, Transactional task | Court page | checked; public pages use the clinic record's start and end times |
+| Training schedule, level, price and group size | Which training fits my level and schedule? | Team-produced coaching plan | TimonClicque, Informational task | Training list and detail | checked |
+| Training topics | What skill does this session develop? | Team-defined topic model | remipop, Content model and data | Training list and topic detail | checked |
+| Court options and prices | What is included or available at this court? | Rally Padel Club's fictional options list | remipop, Content model and data | Court detail | checked |
+| Public contact and location | Where and how do I ask for help? | Fictional club location details | Iben-Room, Research and testing | Contact and footer | checked |
 
 ## Content model
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Draw the model before you build it. Then write here:
-- each collection with its fields. Your model has at least four collections of your own topic;
-  users, media and pages do not count;
-- each relation between two collections: one-to-many or many-to-many;
-- your one many-to-many relation, and the page that shows it from each side;
-- a picture of your drawing. A photo of a paper drawing is fine.
-
-Upload the picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Our content model](content-model.jpg)`. Give the file a name without
-spaces, and write that name with the same capitals. Keep faces and names out of the photo.
-
-**Example:** Events: title, date, start time, seats, age group. Speakers: name, short biography.
-Rooms: name, floor. Reservations: name, e-mail address. Each event takes place in one room, and
-each reservation is for one event (both one-to-many). Events and speakers are many-to-many: each
-event's page lists its speakers, and each speaker's page lists their events.
-
-</td></tr></table>
-
-| Collection | Its fields |
+| Collection or global | Important fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Workshops (trainings) | title, slug, level, day, start/end/latest-end time, price, group size (maximum 4), summary, description, image, topics |
+| Topics | name, slug, description |
+| Clinics (padel courts) | name, slug, day, start/end time, summary. Public pages and availability use the per-court start and end times. |
+| Time slots | court, start date/time and places; the court page creates 30-minute start times for the selected date |
+| Bookings | time slot, name, e-mail, duration (60 or 90 minutes), optional note, optional member and request ID. Availability is checked by overlapping booking intervals, not by sharing places in one slot. |
+| Training bookings | training, name, e-mail, participant count (maximum 4), session date; the result appears on the training page |
+| Repairs (court options) | name, price and optional description; the court page currently lists these records without a court-specific relationship |
+| Media | image file and alternative text |
+| Site facts | club location, pricing rule and public contact details |
+| Pages | title, slug, introduction and rich-text body |
 
-| Relation between | One-to-many or many-to-many |
-| --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+```mermaid
+erDiagram
+  TOPIC }o--o{ WORKSHOP : categorizes
+  MEDIA o|--o{ WORKSHOP : illustrates
+  CLINIC ||--o{ TIME_SLOT : offers
+  TIME_SLOT ||--o{ BOOKING : receives
+  WORKSHOP ||--o{ TRAINING_BOOKING : receives
+  MEMBER o|--o{ BOOKING : optionally_makes
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+  TOPIC {
+    string name
+    string slug
+    text description
+  }
+  WORKSHOP {
+    string title
+    string slug
+    string level
+    string day
+    string startTime
+    string endTime
+    string latestEnd
+    number price
+    number groupSize
+  }
+  CLINIC {
+    string name
+    string slug
+    string day
+    string startTime
+    string endTime
+    string summary
+  }
+  TIME_SLOT {
+    datetime startsAt
+    number places
+  }
+  BOOKING {
+    string name
+    string email
+    string duration
+    string note
+  }
+  TRAINING_BOOKING {
+    string name
+    string email
+    number participants
+    date sessionDate
+  }
+  MEMBER {
+    string email
+  }
+  REPAIR {
+    string name
+    number price
+    text description
+  }
+  MEDIA {
+    string alt
+  }
+```
+
+The diagram reflects the Payload collections. A court has many date-specific time slots; a booking
+belongs to one time slot and records its duration. A training can have many training bookings.
+Topics and workshops are many-to-many. A booking may optionally belong to a member when the members'
+area is enabled. The image relationship is optional; a media item can be reused by workshops. Repair
+records are listed on court pages but are not related to individual courts or bookings.
 
 ## Sitemap
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List your 6 to 9 pages in the first table, one row each. A page counts when a user can
-reach it from the home page through links. A page that shows one record, such as each event's own
-page, counts once. The three pages in the second table do not count towards the 6 to 9: give their
-addresses.
-
-**Example:** Events (`/events`): the list of coming events, with its filters. It leads to each
-event's page (`/events/<slug>`), which shows the seats left and the reservation form.
-
-</td></tr></table>
-
-| Page | Address | Its job | Leads to |
+| Page | Address | Job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Explain both main tasks | Clinics and courts |
+| Trainings | `/workshops` | Filter trainings | Training detail |
+| Training detail | `/workshops/<slug>` | Explain and request a place on a training; show the result inline | Topic detail |
+| Topics | `/topics/<slug>` | Show trainings sharing a skill | Training details |
+| Courts | `/clinics` | Introduce court booking | Court detail |
+| Court detail | `/clinics/<slug>` | Choose a date, duration and available start time | `/clinics/<slug>/booked` after a saved booking |
+| About | `/about` (when published in Pages) | Explain Rally Padel Club | Contact |
+| Contact | `/contact` | Give contact details and map | External map |
 
-| Page that does not count | Address |
-| --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+Non-counting pages: `/clinics/<slug>/booked`, `/privacy` and `/not-found`.
 
 ## Navigation labels
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List the words in your main menu, in the order they appear. Choose the words your
-users use, and give your reason where a choice was not obvious.
-
-**Example:** "Home", "What's on", "Speakers", "Visit us", "About". We chose "What's on" over
-"Events" because users ask the library's desk "what's on this week?".
-
-</td></tr></table>
-
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+Home, Trainings, Book a court, About, Contact.
 
 ## Each user task, step by step
 
-<table width="100%"><tr></tr><tr><td>
+**Task 1 — book a court:** Home → Book a court → choose court and date → select a 60- or 90-minute duration and an available start time → enter made-up name and e-mail details and an optional note → submit → confirmation. A start time is unavailable when the chosen duration overlaps a booking or a scheduled training.
 
-**Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
-page, what the user does and what they see next. The last step is the outcome of the task. Use the
-words your buttons and links show: someone who has never seen your site must be able to follow the
-steps on the live site without asking you.
-
-**Example:** Task 1: reserve a seat.
-1. On the home page, the user chooses "What's on" in the menu.
-2. The events list shows the coming events. The user opens "Meet the author".
-3. The event's page shows "12 seats left" and the reservation form.
-4. The user fills in a name and an e-mail address, and chooses **Reserve my seat**.
-5. The confirmation says: "Your seat is reserved. This is a practice project: use made-up details."
-
-</td></tr></table>
-
-**Task 1:** TODO: the name of your primary task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
-
-**Task 2:** TODO: the name of your second task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+**Task 2 — find and book a training:** Home → Trainings → apply a topic or level filter → open a training → review its schedule, level, price and topics → choose a future session and participant count → enter a name and e-mail → submit and read the result on the same page. A session accepts at most four participants. The training form shows the same made-up-data notice as the court form.

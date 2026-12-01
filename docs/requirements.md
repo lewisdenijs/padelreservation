@@ -1,48 +1,13 @@
-# Requirements
+# D2 Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+**Written by:** Iben-Room
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A player can reserve an available court for 60 or 90 minutes and sees confirmation only after the booking is saved. | The player needs a reliable playing time. Evidence: one usability session and a separate production check. | Open a court at `/clinics/<slug>`, choose a date, duration and available start time, enter made-up details and submit. Confirm the saved state; check `/admin` only in an authorized test environment. | **Not yet:** one learner completed a court booking in the 30 November usability session, but the 1 December made-up production attempt was rate-limited and saved no booking. |
+| R2 | A court start time that overlaps an existing booking or a scheduled training is unavailable for the selected duration, and the server refuses a booking if availability changes before submission. | The club needs to prevent overlapping court use. | On a test environment, check a 60- and 90-minute duration against a booked interval and a training interval; then confirm the server rejects an interval that becomes unavailable before submission. | **Not yet:** the recorded usability and production checks did not complete this test. The live page and source both show duration-specific availability and server validation. |
+| R3 | A player can filter trainings by topic and level. | A participant needs to compare suitable sessions. Evidence: comparable padel sites and one usability session. | Start at `/`, open Trainings, choose a topic and/or level and submit. Confirm that only matching trainings remain and the URL can be shared. | **Passed:** one learner found a suitable beginner training on 30 November; the source test verifies the shareable filtered URL, while that combined check was not separately recorded in the usability session. |
+| R4 | A player can open a training and understand its schedule, level, price, group size and topics before booking. | A participant needs enough information before choosing a session. | Open `/workshops/<slug>` and check the schedule, level, price, group size, topics and booking form. | **Passed:** the current training page implements these fields and booking controls; no separate user-test result is recorded. |
+| R5 | A user can complete both tasks by keyboard alone, with visible focus and labelled controls. | Every player or doubles team should be able to use the site. | Complete training filtering and both booking flows using only a keyboard; check focus and labels throughout. | **Passed — user-reported:** on 1 December 2026 the user reported that a keyboard/screen-reader check on their phone passed. Exact device, browser, assistive technology and test steps are not recorded; this is not an independently witnessed report. |
+| R6 | The main pages remain usable on phone and laptop widths without horizontal overflow. | Users may access the club from a phone or laptop. | Check the home page, court list, court page, training list, training page and Contact page at phone and laptop widths. | **Not yet:** a 419 px production snapshot found no horizontal overflow, but the 390 px check and desktop-width retest remain open. |
+| R7 | The site clearly identifies the practice project and tells users to use made-up details. | Users and the organisation need a safe practice project. | Inspect both booking forms and the privacy page. Confirm the copy is clear wherever a form asks for a name or e-mail address. | **Passed in source:** the court and training forms show the shared made-up-data notice and the privacy seed covers court and training bookings. **Not yet:** production recheck of these exact changes. |

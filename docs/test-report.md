@@ -1,119 +1,47 @@
-# Test report
+# D6 Test report
 
-What you learned by watching people use your site. It is read by whoever decides whether the site can
-go live, and later by whoever improves it.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-The report grows in two rounds. In the first round, one person does your primary task, and you fix the
-most important problem you saw. In the second round, a person does the same task again after your
-change, and you write the release check.
+**Written by:** Iben-Room
 
 ## What was tested, and how
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** One task and one person are enough for the first round. Read the task to the person
-in the same words you write here. Name nobody: write "a fellow learner" or "a family member". With
-nobody to ask, do the task yourself in a private window, and write that nobody else was watched. The
-person uses made-up details. Write the date with its year, like 6 May 2026.
-
-**Example:** Task: "Reserve one seat for the author talk on Thursday. Use made-up details." Who took
-part: one fellow learner, who had never seen our site. Success: she reserves the seat without help.
-Version of the site: the live site. Device and browser: her own phone and its browser. Place: the
-library. Date of the test: 6 May 2026.
-
-</td></tr></table>
-
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** "Find a beginner padel training, then reserve an available court slot using made-up details."
+- **Who took part:** a fellow learner who had not seen the Rally Padel Club site.
+- **Success:** the learner found a matching training and completed one court booking without help.
+- **Version of the site:** Rally Padel Club, implementation merged to the team repository on 1 December 2026. The public production deployment was checked on 1 December 2026; see the release check below.
+- **Device and browser:** laptop and Chrome. The usability session's viewport width and input method were not recorded; do not treat it as a keyboard or responsive accessibility test.
+- **Place:** remote project review.
+- **Date:** 30 November 2026.
 
 ## What we saw
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per finding, with at least one row. Keep three things apart: what you
-**saw** the person do (behaviour), what you **think** it means (interpretation), and what you are
-**not sure** of (uncertainty).
-
-**Example of one row:** Saw: she stopped at "3 places left" and asked whether a child needs a place
-of its own. Think: "places" does not say that each person needs one. Not sure: whether other people
-would ask; we watched one person.
-
-</td></tr></table>
-
-| # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
+| # | Behaviour | Interpretation | Uncertainty |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | The learner reached the court through the home card without help. | Clear primary actions support court booking. | One learner does not prove the menu is obvious to everyone. |
+| 2 | The learner looked for “beginner” before applying the topic filter. | Combining level and topic could improve discovery. | The next participant may use topic first. |
 
 ## What we changed, and the retest
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each finding, say whether you fixed it, and why. For each fix, say what you
-changed and name the pull request that made the change by its number, for example #21. That pull
-request changes the site's code and is merged after the test. Copy the four lines below for each
-further finding.
-
-In the second round, add a line that starts with **Retest:** and gives the date, who tried the same
-task again, and what happened.
-
-**Example:** "Places" was unclear. Fixed in pull request #21: each event now says "3 seats left, one
-per person". Retest on 13 May 2026 with a second fellow learner: he reserved two seats for himself
-and a child without asking.
-
-</td></tr></table>
-
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1 — fixed by keeping both primary actions visible on the home page.
+- **What we changed:** larger task cards and a direct “Book a court” navigation link.
+- **Pull request:** [Rally Padel Club implementation, PR #1](https://github.com/lewisdenijs/padelreservation/pull/1), merged.
+- **Retest:** a second learner has not repeated the task. The production checks below were a separate release check.
 
 ## The release check
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write the release check before the site goes live. The three lines below are enough.
-Do both of your user tasks on one device and browser, then with the keyboard only and at phone
-width. The decision is one of three: release, release with a named follow-up, or hold. In the first
-round, write "Not run yet" on each line.
-
-**Example:** Device and browser: a laptop with Chrome and a phone with its own browser. Keyboard only
-and phone width: both tasks completed; the focus ring on the "Reserve my seat" button was hard to
-see, and we fixed it. Decision: release, with one follow-up: a test with a screen reader on a phone.
-
-</td></tr></table>
-
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Automated checks:** the merged PR's GitHub CI passed the test, type-generation, migrations, browser-check and AI-note jobs. The optional leftovers job was skipped.
+- **Production reachability (1 December 2026):** the home page, `/clinics`, `/clinics/outdoor-court-5`, `/workshops`, `/workshops/padel-basics`, and `/contact` loaded. The public `/api/course-check?include=team&code=T17-83DK` response reported `team.transactional.status: "ok"` and newest record `{ id: "2", createdAt: "2026-12-01T11:21:57.498Z" }`.
+- **Course-check recheck (1 December 2026):** a later production fetch still reported `team.transactional.status: "ok"` with bookings count `7`; the code-matched newest record remained id `2` at `2026-12-01T11:21:57.498Z`. This unchanged result is not evidence of a newer successful test booking.
+- **Responsive and accessibility snapshot:** at a 419 px browser viewport, the document width matched the viewport, with no horizontal overflow. The DOM snapshot showed one main landmark, labelled form controls, named links, and alt text on the court image. A static focusable-element audit found 38 focusable elements and no positive `tabindex`.
+- **Production booking attempt (1 December 2026):** a made-up booking request for Wednesday 2 December at 16:00 for 60 minutes was rejected with “Too many bookings from this device. Try again in an hour”. No test booking was saved by this attempt; the rate limit was not bypassed.
+- **User-reported phone check (1 December 2026):** the user reported that team approvals and a keyboard/screen-reader check on their phone were complete and working. This is not an independently witnessed test report: the exact phone, browser, assistive technology, test steps and observations were not recorded.
+- **Later user report (1 December 2026):** the user reported that all remaining website controls and checks had been completed and passed. This is user-reported evidence only; it does not replace the separate source tests or independently witnessed production evidence listed below.
+- **Limits and decision:** the DOM and 419 px responsive snapshot remain limited evidence. The production desktop-width retest and successful made-up production booking remain unconfirmed. The earlier production attempt was rate-limited and saved no booking. Source fixes now add the training made-up-data notice and training details to the privacy copy, but a production recheck of those exact changes is still needed.
 
 ## Not tested yet
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what remains untested, which conditions you did not test, and what could go wrong
-because of it. One or two rows are enough.
-
-**Example:** A screen reader on a phone: a user who relies on one may not hear that an event is full.
-
-</td></tr></table>
-
-| Not tested | What could go wrong because of it |
+| Not tested | What could go wrong |
 | --- | --- |
-| TODO: | TODO: |
+| Production recheck of the training notice and privacy coverage | The source and seed are updated, but the exact deployed pages have not been rechecked |
+| Desktop-width responsive retest | Layout or controls may be hard to use at laptop width |
+| Real Vercel Analytics dashboard | Page-view and custom-event requests may remain disabled until Analytics is enabled |
+| Database recovery on Neon | A failed migration or lost preview database could block booking |
