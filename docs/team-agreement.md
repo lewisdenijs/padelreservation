@@ -49,7 +49,7 @@ deployed `main` commit for the live Rally Padel Club site.
 
 ## Repository setup and external access
 
-This repository was not created from `buildingbetterwebsites/campuscycle-starter` with GitHub's
+This repository was created from `buildingbetterwebsites/campuscycle-starter` with GitHub's
 "Use this template" action. The teacher's GitHub account is not a collaborator on this repository;
 invite the teacher under Settings → Collaborators and verify acceptance before hand-in.
 
