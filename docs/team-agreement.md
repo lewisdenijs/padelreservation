@@ -44,6 +44,9 @@ warnings and connect the starter tooling. I checked lint, typecheck, focused cou
 tests, browser checks, migrations and `git diff --check`. Production and preview deployment
 checks are recorded separately in D6 and D7.
 
+The production deployment was verified on 1 December 2026. GitHub and Vercel both identify the
+deployed `main` commit for the live Rally Padel Club site.
+
 ## Repository setup and external access
 
 This repository was not created from `buildingbetterwebsites/campuscycle-starter` with GitHub's
