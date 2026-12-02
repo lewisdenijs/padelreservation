@@ -28,7 +28,7 @@ Blob, Tailwind CSS 4, and TypeScript.
 **What it costs:** nothing. You use free accounts: GitHub, Vercel's Hobby plan, Neon's free plan, and
 Blob through Vercel. Each provider lists its free limits on its pricing page.
 
----
+--- 
 
 ## Get your own copy
 
