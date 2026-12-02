@@ -1,4 +1,4 @@
-# D7 Handover note
+# D7 Hand-over note
 
 **Written by:** remipop
 
@@ -13,7 +13,7 @@
 - Neon owner: confirm with the team.
 - Vercel Blob owner: confirm with the team.
 
-## Responsibility owners
+## Who owns what
 
 | Responsibility | Owner (role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
