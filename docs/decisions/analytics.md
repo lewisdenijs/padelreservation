@@ -1,6 +1,6 @@
 # Decision record: analytics
 
-## Question
+## The question
 
 How should Rally Padel Club measure use of training filters and court booking without collecting personal data?
 
@@ -10,7 +10,9 @@ How should Rally Padel Club measure use of training filters and court booking wi
 - Plausible or a third-party analytics service: more reports, but another account, package and provider policy.
 - No analytics: no cost, but the team cannot verify whether both user tasks are used.
 
-## Decision
+## The decision
+
+We use Vercel Analytics. We enable it in the Vercel project settings and set `NEXT_PUBLIC_ANALYTICS=vercel`, so that page views and the events `filter_used` and `booking_saved` are recorded without names, e-mail addresses or notes.
 
 **Current implementation:** the code supports optional Vercel Web Analytics when `NEXT_PUBLIC_ANALYTICS=vercel`. It defines `filter_used` and `booking_saved` events without sending names, e-mail addresses or notes. Whether this setting and Vercel's project-level Analytics switch are enabled in production is not verified. On 1 December 2026, the user reported that team approvals were complete, including the team's decision approval; this is user-reported evidence, not an independently witnessed approval or confirmation that analytics is active.
 
