@@ -1,6 +1,6 @@
 # Decision record: integration
 
-## Question
+## The question
 
 How should users find the fictional Rally Padel Club and get a route-planning alternative to an embedded map?
 
@@ -10,7 +10,9 @@ How should users find the fictional Rally Padel Club and get a route-planning al
 - Google Maps embed: familiar but dependent on provider terms and possible API limits.
 - Text address only: simplest, free and private, but less useful for route planning.
 
-## Decision
+## The decision
+
+We use OpenStreetMap. The Contact page shows an embedded OpenStreetMap map of the club, with a direct link that opens the same location in a full map for route planning. OpenStreetMap is free, needs no account or API key and the owner does not have to maintain it.
 
 **Current implementation:** the Contact page contains an OpenStreetMap embed and a direct link to the map. The embed uses fixed coordinates in Ghent. On 1 December 2026, the user reported that team approvals were complete for the project decisions. This is user-reported evidence, not an independently witnessed approval; provider terms and the fictional location still need no change unless team review identifies one.
 
