@@ -1,5 +1,5 @@
 # Campus Cycle: the course starter
-
+  
 Campus Cycle is a small, complete website for a made-up bicycle repair service at a college. It is
 the starter of the course "Building better websites": you make your own copy, put it online, and
 learn by changing it. Later you can turn your copy into a site about your own topic.
@@ -28,7 +28,7 @@ Blob, Tailwind CSS 4, and TypeScript.
 **What it costs:** nothing. You use free accounts: GitHub, Vercel's Hobby plan, Neon's free plan, and
 Blob through Vercel. Each provider lists its free limits on its pricing page.
 
----
+--- 
 
 ## Get your own copy
 
