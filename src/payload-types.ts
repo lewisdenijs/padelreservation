@@ -363,7 +363,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many bicycles are able to be booked in this time slot. The clinic takes 2.
    */
   places: number;
   label?: string | null;
