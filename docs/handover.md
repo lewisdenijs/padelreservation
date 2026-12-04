@@ -1,4 +1,4 @@
-# D7 Hand-over note
+# D7 Handover note
 
 **Written by:** remipop
 
@@ -13,7 +13,7 @@
 - Neon owner: confirm with the team.
 - Vercel Blob owner: confirm with the team.
 
-## Who owns what
+## Responsibility owners
 
 | Responsibility | Owner (role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
@@ -43,8 +43,9 @@
 Production checks on 1 December 2026 confirmed that the home page and `/clinics/outdoor-court-5` load. `/api/course-check?include=team&code=T17-83DK` returned `team.transactional.status: "ok"` and newest record `{ id: "2", createdAt: "2026-12-01T11:21:57.498Z" }`. A later fetch still returned `team.transactional.status: "ok"` and bookings count `7`, with that same newest record unchanged. This is not evidence of a newer production test booking. On 1 December, a made-up booking request for Wednesday 2 December at 16:00 for 60 minutes was rejected with “Too many bookings from this device. Try again in an hour”; that attempt saved no booking, and the rate limit was not bypassed. The exact Vercel project name and deployment commit have not been verified. A previous deployment link identified project `team17`, but the current name is not reverified and does not establish compliance with the course naming rule. The user also reported on 1 December that team approvals were complete, a keyboard/screen-reader check on their phone passed, and all remaining website checks had passed. Exact device, browser, assistive technology and test steps were not supplied. These are user-reported confirmations, not independent verification. The source now includes the training made-up-data notice and training privacy wording; they still need a production recheck. Keep passwords, tokens and database URLs out of this document and the repository.
 
 ## How you will know it works
-- Court bookings per week, read in /admin; if fewer than 5 bookings in a week, the owner checks the booking form.
-- Court and training page visits, if Vercel Analytics is enabled; if visits drop below 50 per week, the owner reviews the page content.
+
+- Court bookings per week, read in `/admin`; if no bookings appear after a test booking, check the booking flow and database connection.
+- Court and training page visits, if Vercel Analytics is enabled; if visits fall, verify the home and navigation links.
 
 ## Run and deploy safely
 
@@ -52,12 +53,3 @@ Production checks on 1 December 2026 confirmed that the home page and `/clinics/
 - A code change goes live through a branch and pull request with preview and AI note.
 - Migrations are committed through a pull request and verified by GitHub CI and the production build.
 - To go back: use **Revert** on the merged GitHub pull request and merge the revert like any code change.
-
-## Left out, and in which order
-
-We left out the following on purpose, because we had limited time and wanted the booking and the content to work well first. This is the order in which we would add them:
-
-1. **Online payment for bookings.** Members pay at the club for now. This is first because it would save the owner the most manual work.
-2. **Email confirmation after a booking.** Right now the visitor only sees a confirmation on the page.
-3. **A second language (English).** Useful for visitors from outside the area, but the first visitors are local.
-4. **Member accounts with login.** Not needed until payments and booking history exist.
