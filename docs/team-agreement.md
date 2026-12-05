@@ -37,7 +37,7 @@ A pull request changes code and is ready to merge when:
 
 We merge our own pull request after reading the checks. Reviews are requested for database, authentication and major layout changes; otherwise none.
 
-## AI note: what I asked AI, and what I checked
+## The AI note
 
 I asked AI to close concrete hand-in source gaps, reconcile the D0–D7 evidence, remove lint
 warnings and connect the starter tooling. I checked lint, typecheck, focused court availability
