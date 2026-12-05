@@ -17,5 +17,7 @@ describe('training booking made-up-data notice', () => {
     expect(html).toContain('This is a practice project: use made-up details; no one will contact you.')
     expect(html).toContain('aria-describedby="training-made-up-details"')
     expect(html).toContain('id="training-made-up-details"')
+    expect(html).toMatch(/for="name"[^>]*>Your name <span[^>]*>\(required\)<\/span>/)
+    expect(html).toMatch(/for="email"[^>]*>E-mail address <span[^>]*>\(required\)<\/span>/)
   })
 })

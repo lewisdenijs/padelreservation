@@ -81,11 +81,15 @@ export function TrainingBookingForm({ workshopSlug, workshopTitle, day, startTim
           )}
 
           <div className="grid gap-2">
-            <Label htmlFor="name">Your name</Label>
+            <Label htmlFor="name">
+              Your name <span className="font-normal text-ink-soft">(required)</span>
+            </Label>
             <Input id="name" name="name" required />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="email">E-mail address</Label>
+            <Label htmlFor="email">
+              E-mail address <span className="font-normal text-ink-soft">(required)</span>
+            </Label>
             <Input id="email" name="email" type="email" required />
           </div>
           <div className="grid gap-2">
