@@ -34,6 +34,7 @@ async function loggedInMember() {
 }
 
 export async function Header() {
+  // Haal op wie er is ingelogd (alleen als het ledengedeelte aan staat).
   const member = await loggedInMember()
 
   return (
