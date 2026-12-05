@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Padel courts',
+  title: 'Book a padel court',
   description: 'Reserve an available padel court at Rally Padel Club.',
 }
 
