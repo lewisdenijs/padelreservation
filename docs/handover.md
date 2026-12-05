@@ -13,7 +13,7 @@
 - Neon owner: confirm with the team.
 - Vercel Blob owner: confirm with the team.
 
-## Responsibility owners
+## Who owns what
 
 | Responsibility | Owner (role) | Who can log in | Last tested |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 - Editors change pages and records in `/admin`; confirm who has production editor access and who can create accounts.
 - A new collection, route or migration needs a developer.
 
-## Left out, in priority order
+## Left out, and in which order
 
 1. Vercel Analytics production settings and dashboard status: not verified.
 2. Live court capacity tested in a production database: one made-up booking attempt was rate-limited and saved no test booking. Use made-up details only.
