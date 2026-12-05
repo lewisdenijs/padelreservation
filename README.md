@@ -171,3 +171,7 @@ collection, a filter, the booking under your own name, a map).
 - The photos: from Wikimedia Commons, each under its own licence. See
   [src/seed/images/SOURCES.md](src/seed/images/SOURCES.md).
 - The font: Hanken Grotesk, under the SIL Open Font Licence.
+
+  ## Project information
+
+This project allows users to reserve padel courts online.
