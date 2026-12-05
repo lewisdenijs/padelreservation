@@ -53,7 +53,7 @@ In short (the [local set-up guide](docs/guides/local-setup.md) explains each ste
 
 1. Install Node 22 (the LTS this starter is tested on).
 2. Clone your repository, then run `npm ci`.
-3. Copy `.env.example` to `.env.local`, remove the `#` in front of its `DATABASE_URL` line (that is
+3. Copy [`.env.example`](.env.example) to `.env.local`, remove the `#` in front of its `DATABASE_URL` line (that is
    your laptop's own database: no account, and it starts by itself), and fill in the other three
    values. Never use your live site's database.
 4. Run `npm run migrate`, then `npm run seed`, then `npm run dev`, and open <http://localhost:3000>.
