@@ -41,6 +41,10 @@ describe('court dates and local time', () => {
     expect((brusselsDayBounds('2026-03-29').end.getTime() - brusselsDayBounds('2026-03-29').start.getTime()) / 3_600_000).toBe(23)
     expect((brusselsDayBounds('2026-10-25').end.getTime() - brusselsDayBounds('2026-10-25').start.getTime()) / 3_600_000).toBe(25)
   })
+
+  it('rejects a local time skipped by the spring daylight-saving change', () => {
+    expect(() => brusselsInstant('2026-03-29', '02:30')).toThrow('Nonexistent Brussels local time')
+  })
 })
 
 describe('training and reservation intervals', () => {

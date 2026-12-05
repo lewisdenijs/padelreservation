@@ -76,6 +76,16 @@ export function brusselsInstant(date: string, time: string): Date {
     if (difference === 0) break
     guess += difference
   }
+  const actual = brusselsParts(new Date(guess))
+  if (
+    actual.year !== parts[0] ||
+    actual.month !== parts[1] ||
+    actual.day !== parts[2] ||
+    actual.hour !== Number(match[1]) ||
+    actual.minute !== Number(match[2])
+  ) {
+    throw new Error(`Nonexistent Brussels local time: ${date} ${time}`)
+  }
   return new Date(guess)
 }
 
