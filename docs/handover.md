@@ -44,8 +44,8 @@ Production checks on 1 December 2026 confirmed that the home page and `/clinics/
 
 ## How you will know it works
 
-- Court bookings per week, read in `/admin`; if no bookings appear after a test booking, check the booking flow and database connection.
-- Court and training page visits, if Vercel Analytics is enabled; if visits fall, verify the home and navigation links.
+- Court bookings per week, read in `/admin`; if fewer than 5 bookings appear in a week, the owner checks that the booking form works and promotes the court page.
+- Court and training page visits, if Vercel Analytics is enabled; if visits drop below 50 per week, the owner reviews the page content and the links to the booking form.
 
 ## Run and deploy safely
 
